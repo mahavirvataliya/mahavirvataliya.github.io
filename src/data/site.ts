@@ -70,6 +70,23 @@ export const experiences: Experience[] = [
     ],
   },
   {
+    role: 'Full-Stack Engineer',
+    company: 'Codebasics',
+    period: 'Aug 2022 – Present',
+    current: true,
+    highlights: [
+      'Upgraded the production LMS from Laravel 9 to 13 and PHP 8.2 to 8.4, then fixed the login, search and OAuth issues that followed the release.',
+      'Moved the LMS web tier from Elastic Beanstalk to AWS ECS Fargate using Terraform, with autoscaling and Graviton Spot capacity (~280,000 requests/day).',
+      'Built most of an admin MCP server with ~140 tools so staff can manage events, quizzes, bootcamps and submission reviews from Claude, with OAuth, access control and audit logs.',
+      'Cut database queries on the home page from ~900 to 7, and on the course page from ~400 to 75.',
+      'Built a video management system (Next.js, NestJS, BullMQ) that syncs lessons across S3, Vimeo, Gumlet and Cloudflare Stream, with uploads over 5 GB.',
+      'Main developer of the Virtual Internships platform: payments, quizzes, assignment review and a visual certificate editor.',
+      'Created on-demand preview environments for pull requests that shut down when idle so changes can be tested before release.',
+      'Built the runtime for always-on AI coding and testing agents that pick up tasks and open pull requests in isolated sandboxes, with engineers approving every merge.',
+      'Merged 384 pull requests across 19 repositories since December 2025.',
+    ],
+  },
+  {
     role: 'Software Engineer',
     company: 'Infobizzs Services',
     period: '2018 – 2020',
