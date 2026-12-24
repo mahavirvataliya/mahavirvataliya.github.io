@@ -3,10 +3,12 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site, experiences, openSource } from '../data/site';
 
-const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const projects = (await getCollection('projects'))
+  .filter((p) => p.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-  .slice(0, 5);
+  .slice(0, 7);
 ---
 
 <BaseLayout description="Mahavir Vataliya — software engineer working across AI, full-stack, and solutions architecture. Web platforms and AI products, 8 years in production, remote with US/EU teams.">
@@ -54,6 +56,9 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
           </a>
         ))
       }
+      <p class="border-t border-neutral-200 pt-4 text-sm">
+        <a href="/projects" class="text-neutral-600 underline underline-offset-2 hover:text-neutral-900">All work →</a>
+      </p>
     </div>
   </section>
 
